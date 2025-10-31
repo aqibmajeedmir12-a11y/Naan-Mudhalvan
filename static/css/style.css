@@ -1,0 +1,235 @@
+/* ======================================
+   GLOBAL STYLES
+====================================== */
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg-color, #f6f7fb);
+  color: var(--text-color, #222);
+  transition: background 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+/* ======================================
+   SIDEBAR
+====================================== */
+#sidebar {
+  width: 240px;
+  transition: background 0.3s ease, color 0.3s ease;
+  background-color: #212529;
+}
+
+#sidebar h5 {
+  font-weight: 600;
+}
+
+.nav-link {
+  color: #ccc;
+  padding: 8px 12px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 6px;
+}
+
+/* ======================================
+   MAIN CONTENT AREA
+====================================== */
+#content {
+  transition: margin-left 0.3s ease;
+}
+
+/* ======================================
+   CARDS
+====================================== */
+.card {
+  border: none;
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* ======================================
+   CUSTOM SECTION BACKGROUND
+====================================== */
+.bg-section {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 20px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ======================================
+   DARK MODE
+====================================== */
+body.dark-mode {
+  --bg-color: #121212;
+  --text-color: #e4e4e4;
+  background-color: #121212;
+  color: #e4e4e4;
+}
+
+body.dark-mode #sidebar {
+  background-color: #1e1e1e;
+}
+
+body.dark-mode .card {
+  background-color: #1e1e1e;
+  color: #e4e4e4;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .bg-section {
+  background-color: #1e1e1e;
+  color: #e4e4e4;
+}
+
+body.dark-mode .table-dark {
+  background-color: #1c1c1c;
+}
+
+body.dark-mode .nav-link {
+  color: #bbb;
+}
+
+body.dark-mode .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* ======================================
+   TABLES
+====================================== */
+.table {
+  margin-bottom: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table th,
+.table td {
+  vertical-align: middle;
+}
+
+body.dark-mode .table {
+  background-color: #1e1e1e;
+  color: #ddd;
+}
+
+body.dark-mode .table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #252525;
+}
+
+/* ======================================
+   BUTTONS
+====================================== */
+.btn-primary,
+.btn-success,
+.btn-danger {
+  border: none;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+.btn-danger:hover {
+  transform: translateY(-2px);
+}
+
+body.dark-mode .btn-primary {
+  background-color: #3a82f7;
+}
+
+body.dark-mode .btn-success {
+  background-color: #28a745;
+}
+
+body.dark-mode .btn-danger {
+  background-color: #dc3545;
+}
+
+/* ======================================
+   MODALS
+====================================== */
+.modal-content.bg-dark {
+  background-color: #1e1e1e !important;
+  color: #e4e4e4;
+  border: none;
+}
+
+/* ======================================
+   PROFILE / AVATAR DROPDOWN
+====================================== */
+.dropdown-menu {
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 200px;
+  border: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-item {
+  color: #333;
+  transition: background 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #f8f9fa;
+}
+
+body.dark-mode .dropdown-menu {
+  background-color: #1e1e1e;
+  color: #e4e4e4;
+}
+
+body.dark-mode .dropdown-item {
+  color: #ccc;
+}
+
+body.dark-mode .dropdown-item:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+/* ======================================
+   UTILITIES
+====================================== */
+.rounded-circle {
+  object-fit: cover;
+}
+
+/* ======================================
+   ANIMATIONS / FADE EFFECTS
+====================================== */
+.fade-card {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.fade-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Add fade animation for sidebar links */
+.nav-link {
+  opacity: 0;
+  transform: translateX(-10px);
+  animation: fadeInLinks 0.6s forwards;
+}
+
+@keyframes fadeInLinks {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

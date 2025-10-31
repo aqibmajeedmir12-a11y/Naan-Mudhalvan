@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-section p-4 shadow">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Departments & Roles</h4>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <h5 class="mb-3">Departments</h5>
+      <form method="post">
+        <input type="hidden" name="type" value="department">
+        <div class="input-group">
+          <input name="name" class="form-control" placeholder="Add new department" required>
+          <button class="btn btn-primary">Add</button>
+        </div>
+      </form>
+      <ul class="list-group list-group-flush mt-3">
+        {% for dep in departments %}
+          <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent text-white">
+            {{ dep.name }}
+            <form method="post" class="m-0">
+              <input type="hidden" name="delete_id" value="{{ dep.id }}">
+              <input type="hidden" name="type" value="department">
+              <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="col-md-6">
+      <h5 class="mb-3">Roles</h5>
+      <form method="post">
+        <input type="hidden" name="type" value="role">
+        <div class="input-group">
+          <input name="name" class="form-control" placeholder="Add new role" required>
+          <button class="btn btn-primary">Add</button>
+        </div>
+      </form>
+      <ul class="list-group list-group-flush mt-3">
+        {% for role in roles %}
+          <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent text-white">
+            {{ role.name }}
+            <form method="post" class="m-0">
+              <input type="hidden" name="delete_id" value="{{ role.id }}">
+              <input type="hidden" name="type" value="role">
+              <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

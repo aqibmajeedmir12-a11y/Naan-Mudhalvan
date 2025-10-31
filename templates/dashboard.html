@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+  <h3 class="mb-4">Welcome, {{ session['user_name'] }}</h3>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card text-center shadow bg-primary text-white">
+        <div class="card-body">
+          <h6>Total Employees</h6>
+          <h3>{{ total_emp }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center shadow bg-success text-white">
+        <div class="card-body">
+          <h6>Present</h6>
+          <h3>{{ present }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center shadow bg-danger text-white">
+        <div class="card-body">
+          <h6>Absent</h6>
+          <h3>{{ absent }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 card p-3 shadow">
+    <h5>Date: {{ date.today().isoformat() }}</h5>
+    <hr>
+    <h5>Recent Employees</h5>
+    {% if recent %}
+      <ul class="list-group">
+        {% for e in recent %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>{{ e['name'] }} ({{ e['role'] }})</span>
+            <small class="text-muted">{{ e['created_at'][:10] }}</small>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-muted">No recent employees</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
